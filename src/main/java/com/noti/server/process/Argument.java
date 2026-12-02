@@ -34,7 +34,7 @@ public class Argument {
             throw new IllegalArgumentException("argument is not found!");
         }
 
-        File file = new File(argument.get(0));
+        File file = new File(argument.getFirst());
         if(file.exists() && file.canRead()) {
             Argument argumentObj = (Argument) parsePropertiesFromFile(file.getPath(), Argument.class);
             argumentObj.liveNotiArgument = (ShortTermArgument) parsePropertiesFromFile(argumentObj.liveNotiProperties, ShortTermArgument.class);

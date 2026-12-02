@@ -41,18 +41,14 @@ public class Service {
         }
     }
 
-    public static void configureServiceInstance(Argument argument) {
+    public static synchronized void configureServiceInstance(Argument argument) throws Exception {
         instance = new Service(argument);
 
-        try {
-            FirebaseHelper.init(argument.authCredentialPath);
-            instance.addDataTransferService(ImgCacheService.class);
-            instance.addDataTransferService(LiveNotificationService.class);
-            instance.addDataTransferService(PacketProxyService.class);
-            instance.addDataTransferService(FileListService.class);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        FirebaseHelper.init(argument.authCredentialPath);
+        instance.addDataTransferService(ImgCacheService.class);
+        instance.addDataTransferService(LiveNotificationService.class);
+        instance.addDataTransferService(PacketProxyService.class);
+        instance.addDataTransferService(FileListService.class);
     }
 
     public static void onServiceAlive() {
