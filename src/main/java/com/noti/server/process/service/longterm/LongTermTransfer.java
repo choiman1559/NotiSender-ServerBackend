@@ -1,6 +1,5 @@
 package com.noti.server.process.service.longterm;
 
-import com.noti.server.module.EchoApp;
 import com.noti.server.process.Service;
 import com.noti.server.process.packet.Device;
 import com.noti.server.process.packet.Packet;
@@ -8,6 +7,7 @@ import com.noti.server.process.packet.PacketConst;
 import com.noti.server.process.service.model.ProcessModel;
 import io.ktor.http.HttpStatusCode;
 import io.ktor.server.application.ApplicationCall;
+import org.apache.hc.core5.http.NotImplementedException;
 
 import java.io.IOException;
 import java.util.Map;
@@ -70,7 +70,7 @@ public abstract class LongTermTransfer implements LongTermModel {
                         Service.replyPacket(call, Packet.makeErrorPacket(PacketConst.ERROR_DATA_DEVICE_INFO_NOT_MATCH, HttpStatusCode.Companion.getBadRequest()));
                     } else if(longTermArgument.useWebSocketOnTransfer) {
                         //TODO: Implement socket IO
-                        EchoApp.Server.main(new String[0]);
+                        throw new NotImplementedException("useWebSocketOnTransfer not implemented!");
                     } else {
                         Service.replyPacket(call, Packet.makeNormalPacket(longTermData.tempBuffer));
                     }

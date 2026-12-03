@@ -10,9 +10,23 @@ import io.ktor.server.application.*
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
+import kotlinx.coroutines.future.await
 import kotlinx.coroutines.runBlocking
+import java.util.concurrent.CompletableFuture
+import java.util.concurrent.ConcurrentHashMap
+import kotlin.collections.set
+
+val pendingRequests = ConcurrentHashMap<ApplicationCall, CompletableFuture<Unit>>()
 
 suspend fun doProcessPacket(call: ApplicationCall) {
+    val future = CompletableFuture<Unit>()
+    pendingRequests[call] = future
+
+    doProcessFuture(call)
+    future.await()
+}
+
+suspend fun doProcessFuture(call: ApplicationCall) {
     if (call.parameters["version"] == "v1") {
         val serviceType: String = call.parameters["service_type"].toString()
         val authentication: String = call.request.header(PacketConst.KEY_AUTHENTICATION).toString()
@@ -27,8 +41,13 @@ fun Application.configureRouting() {
     val service: Service = Service.getInstance()
     service.mOnPacketProcessReplyReceiver = Service.onPacketProcessReplyReceiver { call, code, data ->
         runBlocking {
-            call.respond(code, data)
-            Log.printDebug("routingProcess", String.format("RESPONSE %s", data))
+            try {
+                call.respond(code, data)
+                Log.printDebug("routingProcess", String.format("RESPONSE %s", data))
+            } finally {
+                pendingRequests[call]?.complete(Unit)
+                pendingRequests.remove(call)
+            }
         }
     }
 

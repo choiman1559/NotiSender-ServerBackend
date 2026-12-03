@@ -42,15 +42,13 @@ public class PacketProcess {
                 }
 
                 String uid = (String) objectMap.get(PacketConst.KEY_UID);
-                final String bearerPrefix = "Bearer ";
-
                 if(idToken == null || uid == null || uid.isEmpty()) {
                     Service.replyPacket(call, Packet.makeErrorPacket(PacketConst.ERROR_ILLEGAL_ARGUMENT, HttpStatusCode.Companion.getUnauthorized()));
                     return;
-                } else if(!idToken.startsWith(bearerPrefix)) {
+                } else if(!idToken.startsWith(PacketConst.BEARER_PREFIX)) {
                     Service.replyPacket(call, Packet.makeErrorPacket(PacketConst.ERROR_ILLEGAL_ARGUMENT, HttpStatusCode.Companion.getUnauthorized()));
                     return;
-                } else if(!FirebaseHelper.verifyToken(idToken.replace(bearerPrefix, "").trim(), uid)) {
+                } else if(!FirebaseHelper.verifyToken(idToken.replace(PacketConst.BEARER_PREFIX, "").trim(), uid, false)) {
                     Service.replyPacket(call, Packet.makeErrorPacket(PacketConst.ERROR_ILLEGAL_AUTHENTICATION, HttpStatusCode.Companion.getUnauthorized()));
                     return;
                 }

@@ -6,9 +6,9 @@ public class PacketConst {
     public final static String SERVICE_TYPE_LIVE_NOTIFICATION = "type_live_notification";
     public final static String SERVICE_TYPE_IMAGE_CACHE = "type_image_cache";
     public final static String SERVICE_TYPE_PACKET_PROXY = "type_packet_proxy";
-    public final static String SERVICE_TYPE_FILE_TRANSFER = "type_file_transfer";
     public final static String SERVICE_TYPE_FILE_LIST = "type_file_list";
     public final static String SERVICE_TYPE_PING_SERVER = "type_ping";
+    public final static String SERVICE_TYPE_PUSH_TRANSFER = "type_push";
 
     public final static String REQUEST_POST_SHORT_TERM_DATA = "request_post_short_term_data";
     public final static String REQUEST_GET_SHORT_TERM_DATA = "request_get_short_term_data";
@@ -17,6 +17,7 @@ public class PacketConst {
 
     public final static String STATUS_ERROR = "error";
     public final static String STATUS_OK = "ok";
+    public final static String STATUS_PUSH_CONNECTED = "$push_connected:";
 
     public final static String ERROR_NONE = "none";
     public final static String ERROR_NOT_FOUND = "not_found";
@@ -26,6 +27,7 @@ public class PacketConst {
     public final static String ERROR_ILLEGAL_ARGUMENT = "server_illegal_argument";
     public final static String ERROR_ILLEGAL_AUTHENTICATION = "server_illegal_authentication";
     public final static String ERROR_FORBIDDEN = "server_forbidden";
+    public final static String ERROR_CONN_TYPE_NOT_FOUND = "server_connection_type_not_found";
 
     public final static String ERROR_DATA_NO_MATCHING_DATA = "No matching Data Available";
     public final static String ERROR_DATA_DEVICE_INFO_NOT_MATCH = "Device Information is invalid comparing from stored data";
@@ -45,4 +47,5 @@ public class PacketConst {
     public final static String KEY_EXTRA_DATA = "extra_data";
 
     public final static String API_ROUTE_SCHEMA = "/api/{version}/service={service_type}";
+    public final static String BEARER_PREFIX = "Bearer ";
 }

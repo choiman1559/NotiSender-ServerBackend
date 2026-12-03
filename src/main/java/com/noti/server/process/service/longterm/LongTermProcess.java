@@ -1,13 +1,13 @@
 package com.noti.server.process.service.longterm;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.noti.server.module.EchoApp;
 import com.noti.server.process.Argument;
 import com.noti.server.process.utils.IOUtils;
 import com.noti.server.process.utils.Log;
 import com.noti.server.process.Service;
 import com.noti.server.process.service.model.ProcessModel;
 
+import kotlin.NotImplementedError;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
@@ -109,8 +109,7 @@ public class LongTermProcess implements ProcessModel {
         userMap.put(longTermData.fileName, longTermData);
         if(longTermArgument.useWebSocketOnTransfer) {
             //TODO: Implement webSocket for large transaction
-            //STUB METHOD!!!
-            EchoApp.Server.main(new String[]{});
+            throw new NotImplementedError("longTermArgument.useWebSocketOnTransfer not implemented");
         } else {
             longTermData.write();
         }

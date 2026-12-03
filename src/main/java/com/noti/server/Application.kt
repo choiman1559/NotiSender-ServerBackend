@@ -25,8 +25,7 @@ fun main(args: Array<String>) {
 }
 
 fun Application.module() {
-    //configureSockets()
-
+    configureSockets()
     configureHTTP()
     configureMonitoring()
     configureRouting()
