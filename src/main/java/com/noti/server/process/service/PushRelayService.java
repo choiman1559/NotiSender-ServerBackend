@@ -49,7 +49,11 @@ public class PushRelayService implements TransferModel {
         public void sendMessage(Map<String, String> message) throws IOException {
             String strMessage = new ObjectMapper().writeValueAsString(message);
             for (DefaultWebSocketServerSession session : webSocketServerSessions) {
-                WebSocketUtil.replyWebSocket(session, strMessage);
+                if(WebSocketUtil.isSocketActive(session)) {
+                    WebSocketUtil.replyWebSocket(session, strMessage);
+                } else {
+                    webSocketServerSessions.remove(session);
+                }
             }
         }
     }
